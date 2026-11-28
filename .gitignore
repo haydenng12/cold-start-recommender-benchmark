@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datasets
+data/raw/
+data/processed/
+
+# Model weights
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+
+# Environment variables
+.env
+
+# Editor
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
