@@ -1,0 +1,33 @@
+{
+  "dataset": "MovieLens 10M",
+  "seed": 42,
+  "train_ratio": 0.70,
+  "validation_ratio": 0.15,
+  "test_ratio": 0.15,
+  "history_sizes": [3, 5, 10, 20],
+  "relevance_threshold": 4.0,
+  "candidate_size": 30,
+  "positive_candidates": 10,
+  "negative_candidates": 20,
+  "evaluation_k": 10,
+  "pilot_users": 30,
+  "pilot_history_size": 5,
+  "validation_users": 100,
+  "test_users": 500,
+  "cf": {
+    "fold_in_l2": 1.0
+  },
+  "llm": {
+    "model_id": null,
+    "max_attempts": 2
+  },
+  "hybrid": {
+    "method": "normalized_rank_fusion",
+    "llm_weight_grid": [0.0, 0.25, 0.5, 0.75, 1.0],
+    "llm_weight": null
+  },
+  "bootstrap": {
+    "replicates": 2000,
+    "confidence_level": 0.95
+  }
+}

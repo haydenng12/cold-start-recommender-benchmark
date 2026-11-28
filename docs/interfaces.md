@@ -1,0 +1,36 @@
+# Shared interfaces
+
+Use UTF-8 CSVs with headers in `data/processed/`. In file names, `<split>` is `validation` or `test`.
+
+| File | Columns in order |
+| --- | --- |
+| `movies.csv` | `movie_id,title,genres` |
+| `train_ratings.csv` | `user_id,movie_id,rating,timestamp` |
+| `<split>_histories.csv` | `user_id,movie_id,rating,history_position` |
+| `<split>_candidates.csv` | `user_id,movie_id` |
+| `<split>_labels.csv` | `user_id,movie_id,rating` |
+
+Use unique movie IDs or user–movie pairs as appropriate. IDs, Unix-second timestamps and 1-based history positions are integers. Ratings are numeric. Keep source titles and pipe-delimited genres. Sort movies by ID and all other files by user ID. Within user, sort training rows by timestamp then movie ID, histories by position, and candidates and labels by the [protocol’s candidate order](experimental_protocol.md). Only evaluation loads labels.
+
+## Ranking and scoring
+
+```python
+def rank(self, user_history: list[dict], candidate_movies: list[int]) -> list[int]: ...
+def ndcg_at_k(ranked_ids: list[int], relevant_ids: set[int], k: int = 10) -> float: ...
+def recall_at_k(ranked_ids: list[int], relevant_ids: set[int], k: int = 10) -> float: ...
+```
+
+Pass a chronological list of `{"movie_id": int, "rating": float}` records plus candidate IDs in file order. The runner selects the cohort and history prefix. Initialize model artifacts separately and bind case context for adapters that need it. Preserve inputs. Return every candidate ID exactly once, best first.
+
+For LLM output, accept one JSON array with optional surrounding whitespace. Require actual integers and reject booleans, duplicates, omissions and unknown IDs. Retry once with the same prompt and settings after invalid output, timeout or provider error. If both attempts fail, score standalone LLM using popularity and hybrid using CF. Set `valid_response=false` and record the fallback. A valid retry sets it to `true`. Halt on invalid inputs, non-LLM outputs or fallback rankings.
+
+## Run artifacts
+
+Write to `results/<run_id>/`. The common result key is `split,user_id,model,history_size`. Model IDs are `popularity`, `cf`, `llm`, `hybrid`, `random`, and `embeddings`.
+
+- `metrics.csv` adds `ndcg_at_10,recall_at_10,inference_time_seconds,valid_response`. Write lowercase booleans and use the configured cutoff in metric column names.
+- `rankings.jsonl` adds `ranked_ids`, boolean `valid_response`, and `fallback_source` (null, `"popularity"`, or `"cf"`).
+- `llm_attempts.jsonl` adds `attempt,status,elapsed_seconds,input_tokens,output_tokens,cost_usd`. Number attempts from 1. Status is `valid`, `invalid_json`, `invalid_ranking`, `timeout`, or `provider_error`. Use null for unavailable usage and cost.
+- `run_manifest.json` records the resolved config, phase, input hashes, cohort IDs, code and dependency versions, hardware, CF settings, and LLM model, prompt, decoding and timeout settings.
+
+Write one metric and ranking per key. Validate cached permutations before reuse and match the input data, case, model settings and artifacts. Carry the cached validity flag into fusion. Check for missing or duplicate cases before reporting.

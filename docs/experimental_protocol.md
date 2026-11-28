@@ -1,0 +1,29 @@
+# Experimental protocol
+
+Compare popularity, collaborative filtering (CF), pretrained LLM ranking, and their CF–LLM hybrid on MovieLens 10M. Compare CF with LLM across history sizes, hybrid with each parent, and ranking latency and cost across methods. Random and semantic embeddings are optional. Use the [config](../configs/experiment.json) and [interfaces](interfaces.md).
+
+## Data and cohorts
+
+1. Parse `ratings.dat` and `movies.dat` using `::`. Reject duplicate user–movie ratings or missing metadata. Sort each user’s ratings by `(timestamp, movie_id)`.
+2. Order user IDs by the hash rule below (`split`, user ID). Assign the first floor(70% × N) to train, the next floor(15% × N) to validation, and the rest to test. Train CF and compute popularity using training users only. The CF catalog contains all movies rated by training users.
+3. For each held-out user, reserve the first 20 ratings. Reveal prefixes of 3, 5, 10, and 20. From later ratings, exclude history movies and movies outside the CF catalog. Sample 10 movies rated ≥ 4 and 20 rated < 4, without replacement. Rank each pool by hash (`positive` or `negative`, split, user ID, movie ID), take the required prefix, then hash-sort the combined set (`candidate_order`, split, user ID, movie ID). Reuse that order across models and history sizes. Keep labels evaluator-only.
+4. Hash-sort eligible user IDs (`cohort`, split, user ID). Use the first 100 validation and 500 test users. The pilot uses the first 30 validation users at history size 5 with popularity, CF, and LLM.
+
+Hash-sort by the raw SHA-256 digest of UTF-8 text `seed|stage|part1|part2|...`, then ascending numeric ID for ties. Use base-10 integers without leading zeros and split names `validation` and `test`.
+
+**Audit.** Seed 42 yielded 4,948 eligible validation users and 4,976 eligible test users. Keep the 10/20 mix. The planned cohorts require 2,400 LLM rankings plus retries. Check pilot latency and cost before fixing cohort sizes. If reducing either cohort, take a shorter prefix of its seeded order. The study concerns movies users eventually rated and favors users with longer, more varied histories. The sparsest condition is three ratings.
+
+## Models
+
+- **Popularity.** Sort by descending count of training ratings ≥ 4, then ascending movie ID.
+- **CF.** Fit regularized rating matrix factorization on training data. For each held-out prefix, freeze the global mean μ, movie biases bᵢ and vectors qᵢ. Fit the user intercept a and vector p by ridge regression with rows [1, qᵢᵀ], targets rᵢ − μ − bᵢ, and penalty λ(a² + ‖p‖²). Skip history movies outside the training catalog. With no usable history, set a and p to zero. Rank by descending μ + bᵢ + a + qᵢᵀp, then ascending movie ID. Jess tunes training settings and starts with fold-in λ = 1.
+- **LLM.** Use a pretrained instruction-tuned model without fine-tuning. Include observed IDs, ratings, titles and genres in chronological order and candidate IDs, titles and genres in shared order. Request a JSON array of IDs. See the [retry and fallback rules](interfaces.md).
+- **Hybrid.** Fuse cached rankings for the same case. For one-based rank r among n candidates, let s = (n − r)/(n − 1). Sort by descending (1 − w)s_CF + ws_LLM, then ascending movie ID. For the quarter-step grid, use the equivalent integer score (4 − 4w)(n − r_CF) + 4w(n − r_LLM). If the LLM falls back, use CF. Select the weight w with highest validation mean NDCG over users and history sizes. Break ties toward smaller w.
+- **Random.** If included, hash-sort candidates (`random_rank`, split, user ID, movie ID) and reuse the order across history sizes.
+
+## Evaluation
+
+- Compute binary NDCG@10 and Recall@10 per user and average over the common cohort, including fallbacks. DCG sums 1/log₂(rank + 1) for relevant hits through rank 10. NDCG divides by ideal DCG. Recall divides hits by the number of relevant candidates. Both return zero for an empty relevant set.
+- For LLM versus CF and hybrid versus each parent, report per-history paired 95% percentile intervals. Sort users, bootstrap their paired differences with replacement (2,000 draws of cohort size, NumPy `Generator(PCG64(seed))` per comparison, linear quantiles). For pooled comparisons, average differences within user first.
+- Report cohort sizes and serial wall-clock latency (mean, median, p95), excluding training, initialization and scoring. Include retries and fallback work. Hybrid end-to-end time sums CF, LLM and fusion time. Report first-attempt failure and final fallback rates, plus tokens and costs where available.
+- Freeze cohort sizes, CF settings, LLM model/version, prompt, decoding, timeout and hybrid weight before test. Hayden selects the LLM from pilot results. The model ID and fusion weight remain unset until selection.
