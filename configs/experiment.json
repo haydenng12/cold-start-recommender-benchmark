@@ -18,7 +18,10 @@
     "fold_in_l2": 1.0
   },
   "llm": {
-    "model_id": null,
+    "provider": "typesafe",
+    "model_id": "jev-1.14.0",
+    "method": "score",
+    "timeout_seconds": 30,
     "max_attempts": 2
   },
   "hybrid": {
