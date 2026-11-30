@@ -1,4 +1,4 @@
-"""Preprocessing for the MovieLens 20M near-cold-start benchmark.
+"""Preprocessing for the MovieLens 10M near-cold-start benchmark.
 
 Implements docs/experimental_protocol.md ("Data and cohorts") and writes the
 CSVs described in docs/interfaces.md into data/processed/.
@@ -51,12 +51,13 @@ def hash_sort(ids, stage: str, *prefix, seed: int = SEED) -> list[int]:
 
 
 # ---- Loading and cleaning ---------------------------------------------------
-# Supported raw layouts, checked in order. The project uses MovieLens 20M from
-# Kaggle (grouplens/movielens-20m-dataset): rating.csv + movie.csv.
+# Supported raw layouts, checked in order. The project uses MovieLens 10M
+# (ratings.dat + movies.dat, "::" separated; the Kaggle mirror
+# amirmotefaker/movielens-10m-dataset-latest-version has the same files).
 RAW_LAYOUTS = [
-    ("rating.csv", "movie.csv", "csv"),     # Kaggle MovieLens 20M
-    ("ratings.csv", "movies.csv", "csv"),   # GroupLens ml-20m.zip
-    ("ratings.dat", "movies.dat", "dat"),   # GroupLens ml-10m.zip
+    ("ratings.dat", "movies.dat", "dat"),   # MovieLens 10M (GroupLens / Kaggle mirror)
+    ("ratings.csv", "movies.csv", "csv"),   # CSV fallback
+    ("rating.csv", "movie.csv", "csv"),     # CSV fallback (Kaggle 20M naming)
 ]
 _UNIX_EPOCH = pd.Timestamp("1970-01-01", tz="UTC")
 
@@ -99,7 +100,7 @@ def _read_movies_csv(path: Path) -> pd.DataFrame:
 
 
 def _read_dat(ratings_path: Path, movies_path: Path):
-    # MovieLens 10M ("::" separated). Kept for completeness.
+    # MovieLens 10M ("::" separated; UTF-8 per the GroupLens README).
     ratings = pd.read_csv(
         ratings_path, sep=":", header=None, usecols=[0, 2, 4, 6],
         names=["user_id", "movie_id", "rating", "timestamp"],
@@ -117,6 +118,15 @@ def _read_dat(ratings_path: Path, movies_path: Path):
     return ratings, movies
 
 
+def _find(raw_dir: Path, name: str) -> Path | None:
+    """File directly in raw_dir, else anywhere below it (e.g. an unzipped ml-10M100K/ folder)."""
+    direct = raw_dir / name
+    if direct.exists():
+        return direct
+    hits = sorted(raw_dir.rglob(name))
+    return hits[0] if hits else None
+
+
 def load_raw(raw_dir: str | Path = "data/raw") -> tuple[pd.DataFrame, pd.DataFrame]:
     """Load MovieLens ratings/movies from ``raw_dir`` (see RAW_LAYOUTS).
 
@@ -125,8 +135,8 @@ def load_raw(raw_dir: str | Path = "data/raw") -> tuple[pd.DataFrame, pd.DataFra
     """
     raw_dir = Path(raw_dir)
     for r_name, m_name, kind in RAW_LAYOUTS:
-        r_path, m_path = raw_dir / r_name, raw_dir / m_name
-        if r_path.exists() and m_path.exists():
+        r_path, m_path = _find(raw_dir, r_name), _find(raw_dir, m_name)
+        if r_path is not None and m_path is not None:
             if kind == "csv":
                 return _read_ratings_csv(r_path), _read_movies_csv(m_path)
             return _read_dat(r_path, m_path)
