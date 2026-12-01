@@ -26,3 +26,6 @@ checkpoints/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Local experiment cache
+.cache/

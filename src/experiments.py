@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from src.ranking_cache import RankingCache, fingerprint
 import argparse
 import hashlib
 import json
@@ -52,6 +53,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "configs" / "experiment.json"
 PROCESSED = ROOT / "data" / "processed"
 RESULTS = ROOT / "results"
+CACHE_PATH = ROOT / ".cache" / "rankings.sqlite3"
 
 SUPPORTED_MODELS = ("random", "popularity", "llm")
 
@@ -193,7 +195,7 @@ def build_manifest(
         },
         "git": git_info(),
         "source_hashes": {
-            str(path.relative_to(ROOT)): sha256_file(path)
+            path.relative_to(ROOT).as_posix(): sha256_file(path)
             for path in sorted((ROOT / "src").rglob("*.py"))
         },
         "python": sys.version,
@@ -220,6 +222,27 @@ def build_manifest(
             "decoding": "provider defaults",
             "pricing_usd_per_million": USD_PER_MILLION,
         },
+    }
+
+def model_fingerprints(manifest):
+    shared = {
+        "input_hashes": manifest["input_hashes"],
+        "source_hashes": manifest["source_hashes"],
+        "dependencies": manifest["dependencies"],
+        "python": manifest["python"],
+        "hardware": manifest["hardware"],
+        "seed": manifest["config"]["seed"],
+    }
+
+    return {
+        model: fingerprint({
+            **shared,
+            "model": model,
+            "llm_settings": (
+                manifest["llm"] if model == "llm" else None
+            ),
+        })
+        for model in manifest["models"]
     }
 
 
@@ -404,6 +427,12 @@ def run_experiment(phase, models):
     timings = []
     attempts = []
     jev = None
+    cache = RankingCache(CACHE_PATH)
+    fingerprints = model_fingerprints(manifest)
+
+    cache_hits = 0
+    cache_misses = 0
+    new_attempts = []
 
     try:
         if "llm" in models:
@@ -430,11 +459,33 @@ def run_experiment(phase, models):
 
             for case in cases:
                 for model_id in models:
-                    ranking, timing, logs = execute_ranker(
-                        rankers[model_id],
-                        case,
-                        model_id,
+                    model_fp = fingerprints[model_id]
+
+                    cached = cache.get(
+                        case, model_id, model_fp
                     )
+
+                    if cached is not None:
+                        ranking, timing, logs = cached
+                        cache_hits += 1
+                    else:
+                        ranking, timing, logs = execute_ranker(
+                            rankers[model_id],
+                            case,
+                            model_id,
+                        )
+
+                        cache.put(
+                            case,
+                            model_id,
+                            model_fp,
+                            ranking,
+                            timing,
+                            logs,
+                        )
+
+                        cache_misses += 1
+                        new_attempts.extend(logs)
 
                     rankings.append(ranking)
                     timings.append(timing)
@@ -491,6 +542,17 @@ def run_experiment(phase, models):
             raise ValueError("Unexpected resolved LLM model.")
 
         manifest["resolved_llm_models"] = resolved_models
+        manifest["cache"] = {
+            "hits": cache_hits,
+            "misses": cache_misses,
+            "model_fingerprints": fingerprints,
+            "new_api_attempts": len(new_attempts),
+            "new_known_api_cost_usd": sum(
+                a["cost_usd"]
+                for a in new_attempts
+                if a.get("cost_usd") is not None
+            ),
+        }
         manifest["status"] = "complete"
 
         write_json(run_dir / "run_manifest.json", manifest)
@@ -516,6 +578,13 @@ def run_experiment(phase, models):
             print(f"Known API cost: ${sum(costs):.6f}")
             print(f"Cost coverage: {len(costs)}/{len(attempts)}")
 
+        print(f"\nCache hits: {cache_hits}")
+        print(f"Cache misses: {cache_misses}")
+        print(f"New API attempts: {len(new_attempts)}")
+        print(
+            f"New known API cost: "
+            f"${manifest['cache']['new_known_api_cost_usd']:.6f}"
+        )
         print(f"\nResults saved to {run_dir}")
 
     except BaseException:
@@ -541,6 +610,8 @@ def run_experiment(phase, models):
         raise
 
     finally:
+        cache.close()
+        
         if jev is not None:
             jev.close()
 
