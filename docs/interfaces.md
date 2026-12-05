@@ -26,7 +26,7 @@ For Jev Score output, require one finite numeric score in [0, 9] for every candi
 
 ## Run artifacts
 
-Write to `results/<run_id>/`. The common result key is `split,user_id,model,history_size`. Model IDs are `popularity`, `cf`, `llm`, `hybrid`, `random`, and `embeddings`.
+Write to `results/<run_id>/`. The common result key is `split,user_id,model,history_size`. Model IDs are `popularity`, `cf`, `llm`, `hybrid` (adaptive), `hybrid_static` (diagnostic), `random`, and `embeddings`.
 
 - `metrics.csv` adds `ndcg_at_10,recall_at_10,inference_time_seconds,valid_response`. Write lowercase booleans and use the configured cutoff in metric column names.
 - `rankings.jsonl` adds `ranked_ids`, boolean `valid_response`, and `fallback_source` (null, `"popularity"`, or `"cf"`).
@@ -34,3 +34,6 @@ Write to `results/<run_id>/`. The common result key is `split,user_id,model,hist
 - `run_manifest.json` records the resolved config, phase, input hashes, cohort IDs, code and dependency versions, hardware, CF settings, and LLM model, prompt, decoding and timeout settings.
 
 Write one metric and ranking per key. Validate cached permutations before reuse and match the input data, case, model settings and artifacts. Carry the cached validity flag into fusion. Check for missing or duplicate cases before reporting.
+
+- Hybrid validation rankings and metrics are out-of-fold. `hybrid_cv.json` contains held-out user IDs, selected weights, fold training curves, the fixed-grid validation curve and the full-validation refit. The validation manifest stores frozen weights and the test manifest records their source manifest hash.
+- `paired_comparisons.csv` gives paired user-bootstrap intervals by history size and pooled over histories. For hybrids, `latency.csv` estimates serial latency by adding recorded parent times, including retries and fallback, to local fusion time. `fusion_latency.csv` gives per-case fusion time. Hybrids incur zero additional API attempts.

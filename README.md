@@ -26,3 +26,20 @@ Download [MovieLens 10M](https://grouplens.org/datasets/movielens/10m/) and plac
 | Everyone | `requirements.txt`, `tests/`, `results/` |
 
 Work on `data-evaluation`, `collaborative-filtering`, or `llm-recommendation` and open pull requests into `main`.
+
+## Hybrid validation and test
+
+Run from the repository root in PowerShell. Include both parent models to run either hybrid.
+
+```powershell
+python -m src.experiments --phase validation --models random popularity cf llm hybrid hybrid_static --cache-only
+```
+
+With approval for Jev charges, omit `--cache-only` to fill missing Jev rankings. The completed validation run prints its output path. Use that path to select the manifest explicitly:
+
+```powershell
+$validationRun = 'results/validation-REPLACE_WITH_RUN_ID'
+python -m src.experiments --phase test --models random popularity cf llm hybrid hybrid_static --weights-from "$validationRun/run_manifest.json" --cache-only
+```
+
+Omit `--cache-only` for test only after approval for missing Jev rankings. Use `hybrid_cv.json` to compare fold selections and grid curves. Validation metrics report held-out folds, and test metrics use frozen full-validation weights.
