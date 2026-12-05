@@ -21,6 +21,9 @@ import os
 import pandas as pd
 from tqdm import tqdm
 
+import joblib
+from src.models.collaborative import CollaborativeFilteringRanker
+
 from src.dataset import (
     build_cases,
     cohort_order,
@@ -55,7 +58,7 @@ PROCESSED = ROOT / "data" / "processed"
 RESULTS = ROOT / "results"
 CACHE_PATH = ROOT / ".cache" / "rankings.sqlite3"
 
-SUPPORTED_MODELS = ("random", "popularity", "llm")
+SUPPORTED_MODELS = ("random", "popularity", "cf", "llm")
 
 
 # --------------------------------------------------
@@ -170,6 +173,21 @@ def git_info():
         ),
     }
 
+def load_cf_model(config):
+    model_path = ROOT / config["cf"]["model_path"]
+    model = joblib.load(model_path)
+
+    if not isinstance(model, CollaborativeFilteringRanker):
+        raise TypeError("Unexpected CF model type.")
+
+    if not model.is_fitted:
+        raise ValueError("CF model has not been fitted.")
+
+    if model.fold_in_regularization != config["cf"]["fold_in_l2"]:
+        raise ValueError("CF fold-in regularization mismatch.")
+
+    return model
+
 
 def build_manifest(
     config, phase, split, user_ids, history_sizes, models
@@ -240,6 +258,9 @@ def model_fingerprints(manifest):
             "model": model,
             "llm_settings": (
                 manifest["llm"] if model == "llm" else None
+            ),
+            "cf_settings": (
+                manifest["cf"] if model == "cf" else None
             ),
         })
         for model in manifest["models"]
@@ -402,6 +423,14 @@ def run_experiment(phase, models):
         config, phase, split, user_ids, history_sizes, models
     )
 
+    if "cf" in models:
+        model_path = ROOT / config["cf"]["model_path"]
+
+        manifest["cf"] = {
+            **config["cf"],
+            "model_sha256": sha256_file(model_path),
+        }
+
     manifest["status"] = "running"
     write_json(run_dir / "run_manifest.json", manifest)
 
@@ -416,12 +445,19 @@ def run_experiment(phase, models):
     train = load_train_ratings(PROCESSED)
 
     popularity = PopularityRanker().fit(train)
+    training_catalog = set(train["movie_id"].unique())
     del train
 
     rankers = {
         "random": RandomRanker(seed=config["seed"]),
         "popularity": popularity,
     }
+
+    if "cf" in models:
+        rankers["cf"] = load_cf_model(config)
+
+        if set(rankers["cf"].movie_factors) != training_catalog:
+            raise ValueError("CF training catalog mismatch.")
 
     rankings = []
     timings = []

@@ -15,6 +15,7 @@
   "validation_users": 100,
   "test_users": 500,
   "cf": {
+    "model_path": "outputs/models/cf_32f_epochs25_seed42.joblib",
     "fold_in_l2": 1.0
   },
   "llm": {
