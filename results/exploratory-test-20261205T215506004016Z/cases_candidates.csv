@@ -1,0 +1,121 @@
+user_id,history_size,winner,movie_id,title,genres,actual_rating,relevant,candidate_order
+42368,5,Jev,1078,Bananas (1971),Comedy|War,3.0,False,1
+42368,5,Jev,2796,Funny Farm (1988),Comedy,3.0,False,2
+42368,5,Jev,3243,Encino Man (1992),Comedy,3.0,False,3
+42368,5,Jev,3173,Any Given Sunday (1999),Drama,3.0,False,4
+42368,5,Jev,2245,Working Girl (1988),Comedy|Drama|Romance,3.0,False,5
+42368,5,Jev,2915,Risky Business (1983),Comedy,5.0,True,6
+42368,5,Jev,2050,Herbie Goes Bananas (1980),Adventure|Children|Comedy,1.0,False,7
+42368,5,Jev,1556,Speed 2: Cruise Control (1997),Action|Romance|Thriller,2.0,False,8
+42368,5,Jev,3994,Unbreakable (2000),Drama|Sci-Fi|Thriller,3.0,False,9
+42368,5,Jev,1396,Sneakers (1992),Action|Crime|Drama|Sci-Fi,4.0,True,10
+42368,5,Jev,4102,Eddie Murphy Raw (1987),Comedy,3.0,False,11
+42368,5,Jev,275,Mixed Nuts (1994),Comedy,3.0,False,12
+42368,5,Jev,11,"American President, The (1995)",Comedy|Drama|Romance,4.0,True,13
+42368,5,Jev,2167,Blade (1998),Action|Horror|Thriller,5.0,True,14
+42368,5,Jev,1371,Star Trek: The Motion Picture (1979),Adventure|Sci-Fi,3.0,False,15
+42368,5,Jev,3263,White Men Can't Jump (1992),Comedy|Drama,3.0,False,16
+42368,5,Jev,367,"Mask, The (1994)",Action|Comedy|Crime|Fantasy,2.0,False,17
+42368,5,Jev,2000,Lethal Weapon (1987),Action|Comedy|Crime|Drama,3.0,False,18
+42368,5,Jev,4361,Tootsie (1982),Comedy|Romance,3.0,False,19
+42368,5,Jev,2110,Dead Men Don't Wear Plaid (1982),Comedy|Crime|Thriller,3.0,False,20
+42368,5,Jev,1265,Groundhog Day (1993),Comedy|Fantasy|Romance,5.0,True,21
+42368,5,Jev,1129,Escape from New York (1981),Action|Adventure|Sci-Fi|Thriller,5.0,True,22
+42368,5,Jev,81,Things to Do in Denver When You're Dead (1995),Crime|Drama|Romance,3.0,False,23
+42368,5,Jev,838,Emma (1996),Comedy|Drama|Romance,4.0,True,24
+42368,5,Jev,2243,Broadcast News (1987),Comedy|Drama|Romance,5.0,True,25
+42368,5,Jev,3564,"Flintstones in Viva Rock Vegas, The (2000)",Children|Comedy,1.0,False,26
+42368,5,Jev,4349,Catch-22 (1970),Comedy|War,4.0,True,27
+42368,5,Jev,2151,"Gods Must Be Crazy II, The (1989)",Comedy,3.0,False,28
+42368,5,Jev,1011,Herbie Rides Again (1974),Adventure|Children|Comedy,1.0,False,29
+42368,5,Jev,1215,Army of Darkness (1993),Action|Adventure|Comedy|Fantasy|Horror,5.0,True,30
+52010,5,Jev,4901,Spy Game (2001),Action|Crime|Drama|Thriller,5.0,True,1
+52010,5,Jev,2080,Lady and the Tramp (1955),Animation|Children|Comedy|Musical|Romance,3.5,False,2
+52010,5,Jev,2405,"Jewel of the Nile, The (1985)",Action|Adventure|Comedy|Romance,2.5,False,3
+52010,5,Jev,260,Star Wars: Episode IV - A New Hope (a.k.a. Star Wars) (1977),Action|Adventure|Sci-Fi,4.0,True,4
+52010,5,Jev,292,Outbreak (1995),Action|Drama|Sci-Fi|Thriller,2.0,False,5
+52010,5,Jev,1084,Bonnie and Clyde (1967),Crime|Drama,3.5,False,6
+52010,5,Jev,316,Stargate (1994),Action|Adventure|Sci-Fi,3.0,False,7
+52010,5,Jev,736,Twister (1996),Action|Adventure|Romance|Thriller,2.5,False,8
+52010,5,Jev,5418,"Bourne Identity, The (2002)",Action|Thriller,4.0,True,9
+52010,5,Jev,4886,"Monsters, Inc. (2001)",Animation|Children|Comedy|Fantasy,3.0,False,10
+52010,5,Jev,1282,Fantasia (1940),Animation|Children|Fantasy|Musical,3.5,False,11
+52010,5,Jev,2989,For Your Eyes Only (1981),Action|Adventure|Thriller,3.0,False,12
+52010,5,Jev,497,Much Ado About Nothing (1993),Comedy|Romance,3.5,False,13
+52010,5,Jev,26865,Fist of Legend (Jing wu ying xiong) (1994),Action|Drama,4.0,True,14
+52010,5,Jev,2628,Star Wars: Episode I - The Phantom Menace (1999),Action|Adventure|Sci-Fi,1.5,False,15
+52010,5,Jev,2116,"Lord of the Rings, The (1978)",Adventure|Animation|Children|Fantasy,2.5,False,16
+52010,5,Jev,8961,"Incredibles, The (2004)",Action|Adventure|Animation|Children|Comedy,4.5,True,17
+52010,5,Jev,485,Last Action Hero (1993),Action|Adventure|Comedy|Fantasy,2.5,False,18
+52010,5,Jev,185,"Net, The (1995)",Action|Crime|Thriller,0.5,False,19
+52010,5,Jev,2161,"NeverEnding Story, The (1984)",Adventure|Children|Fantasy,2.0,False,20
+52010,5,Jev,457,"Fugitive, The (1993)",Thriller,3.0,False,21
+52010,5,Jev,593,"Silence of the Lambs, The (1991)",Crime|Horror|Thriller,4.0,True,22
+52010,5,Jev,1089,Reservoir Dogs (1992),Crime|Drama|Thriller,2.5,False,23
+52010,5,Jev,62,Mr. Holland's Opus (1995),Drama,3.5,False,24
+52010,5,Jev,1196,Star Wars: Episode V - The Empire Strikes Back (1980),Action|Adventure|Sci-Fi,4.5,True,25
+52010,5,Jev,588,Aladdin (1992),Adventure|Animation|Children|Comedy|Musical,4.0,True,26
+52010,5,Jev,1204,Lawrence of Arabia (1962),Adventure|Drama|War,3.0,False,27
+52010,5,Jev,1396,Sneakers (1992),Action|Crime|Drama|Sci-Fi,4.0,True,28
+52010,5,Jev,454,"Firm, The (1993)",Drama|Thriller,2.0,False,29
+52010,5,Jev,32,12 Monkeys (Twelve Monkeys) (1995),Sci-Fi|Thriller,4.5,True,30
+17045,5,CF,381,When a Man Loves a Woman (1994),Drama,4.0,True,1
+17045,5,CF,107,Muppet Treasure Island (1996),Adventure|Children|Comedy|Musical,3.0,False,2
+17045,5,CF,552,"Three Musketeers, The (1993)",Action|Adventure|Comedy,3.0,False,3
+17045,5,CF,442,Demolition Man (1993),Action|Adventure|Sci-Fi,3.0,False,4
+17045,5,CF,17,Sense and Sensibility (1995),Comedy|Drama|Romance,5.0,True,5
+17045,5,CF,533,"Shadow, The (1994)",Action|Adventure|Fantasy|Mystery,3.0,False,6
+17045,5,CF,418,Being Human (1993),Drama,3.0,False,7
+17045,5,CF,300,Quiz Show (1994),Drama,4.0,True,8
+17045,5,CF,538,Six Degrees of Separation (1993),Drama,3.0,False,9
+17045,5,CF,34,Babe (1995),Children|Comedy|Drama|Fantasy,4.0,True,10
+17045,5,CF,1073,Willy Wonka & the Chocolate Factory (1971),Children|Comedy|Fantasy|Musical,4.0,True,11
+17045,5,CF,382,Wolf (1994),Drama|Horror|Romance|Thriller,3.0,False,12
+17045,5,CF,32,12 Monkeys (Twelve Monkeys) (1995),Sci-Fi|Thriller,4.0,True,13
+17045,5,CF,48,Pocahontas (1995),Animation|Children|Musical|Romance,3.0,False,14
+17045,5,CF,39,Clueless (1995),Comedy|Romance,3.0,False,15
+17045,5,CF,185,"Net, The (1995)",Action|Crime|Thriller,2.0,False,16
+17045,5,CF,412,"Age of Innocence, The (1993)",Drama,4.0,True,17
+17045,5,CF,339,While You Were Sleeping (1995),Comedy|Romance,3.0,False,18
+17045,5,CF,536,"Simple Twist of Fate, A (1994)",Drama,3.0,False,19
+17045,5,CF,16,Casino (1995),Crime|Drama,3.0,False,20
+17045,5,CF,587,Ghost (1990),Comedy|Drama|Fantasy|Romance|Thriller,3.0,False,21
+17045,5,CF,471,"Hudsucker Proxy, The (1994)",Comedy|Drama|Fantasy|Romance,3.0,False,22
+17045,5,CF,314,"Secret of Roan Inish, The (1994)",Children|Drama|Fantasy|Mystery,4.0,True,23
+17045,5,CF,528,"Scout, The (1994)",Comedy,3.0,False,24
+17045,5,CF,555,True Romance (1993),Action|Crime|Romance,3.0,False,25
+17045,5,CF,11,"American President, The (1995)",Comedy|Drama|Romance,3.0,False,26
+17045,5,CF,921,My Favorite Year (1982),Comedy,4.0,True,27
+17045,5,CF,168,First Knight (1995),Action|Drama|Romance,3.0,False,28
+17045,5,CF,373,Red Rock West (1992),Thriller,3.0,False,29
+17045,5,CF,377,Speed (1994),Action|Romance|Thriller,4.0,True,30
+70888,5,CF,39,Clueless (1995),Comedy|Romance,2.0,False,1
+70888,5,CF,1220,"Blues Brothers, The (1980)",Action|Adventure|Comedy|Musical,5.0,True,2
+70888,5,CF,355,"Flintstones, The (1994)",Children|Comedy|Fantasy,3.0,False,3
+70888,5,CF,203,"To Wong Foo, Thanks for Everything! Julie Newmar (1995)",Comedy,2.0,False,4
+70888,5,CF,1270,Back to the Future (1985),Adventure|Comedy|Sci-Fi,4.0,True,5
+70888,5,CF,410,Addams Family Values (1993),Comedy,3.0,False,6
+70888,5,CF,1197,"Princess Bride, The (1987)",Action|Adventure|Comedy|Fantasy|Romance,3.0,False,7
+70888,5,CF,420,Beverly Hills Cop III (1994),Action|Comedy|Crime|Thriller,3.0,False,8
+70888,5,CF,1259,Stand by Me (1986),Adventure|Comedy|Drama,3.0,False,9
+70888,5,CF,586,Home Alone (1990),Children|Comedy,2.0,False,10
+70888,5,CF,1126,Drop Dead Fred (1991),Comedy|Fantasy,2.0,False,11
+70888,5,CF,1379,Young Guns II (1990),Action|Western,3.0,False,12
+70888,5,CF,1394,Raising Arizona (1987),Comedy,4.0,True,13
+70888,5,CF,370,Naked Gun 33 1/3: The Final Insult (1994),Action|Comedy,3.0,False,14
+70888,5,CF,1380,Grease (1978),Comedy|Musical|Romance,2.0,False,15
+70888,5,CF,21,Get Shorty (1995),Action|Comedy|Drama,3.0,False,16
+70888,5,CF,1297,Real Genius (1985),Comedy,3.0,False,17
+70888,5,CF,19,Ace Ventura: When Nature Calls (1995),Comedy,3.0,False,18
+70888,5,CF,449,Fear of a Black Hat (1994),Comedy,4.0,True,19
+70888,5,CF,552,"Three Musketeers, The (1993)",Action|Adventure|Comedy,4.0,True,20
+70888,5,CF,1378,Young Guns (1988),Action|Comedy|Western,4.0,True,21
+70888,5,CF,231,Dumb & Dumber (1994),Comedy,3.0,False,22
+70888,5,CF,69,Friday (1995),Comedy,4.0,True,23
+70888,5,CF,216,Billy Madison (1995),Comedy,5.0,True,24
+70888,5,CF,1125,"Return of the Pink Panther, The (1975)",Comedy|Crime,3.0,False,25
+70888,5,CF,441,Dazed and Confused (1993),Comedy,4.0,True,26
+70888,5,CF,1278,Young Frankenstein (1974),Action|Comedy|Horror,3.0,False,27
+70888,5,CF,70,From Dusk Till Dawn (1996),Action|Comedy|Horror|Thriller,3.0,False,28
+70888,5,CF,486,Life with Mikey (1993),Comedy,3.0,False,29
+70888,5,CF,1210,Star Wars: Episode VI - Return of the Jedi (1983),Action|Adventure|Sci-Fi,5.0,True,30

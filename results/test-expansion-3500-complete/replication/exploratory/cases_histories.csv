@@ -1,0 +1,21 @@
+user_id,history_size,winner,history_position,movie_id,rating,title,genres
+17497,5,Jev,1,2321,4.5,Pleasantville (1998),Comedy|Drama|Fantasy
+17497,5,Jev,2,1148,5.0,Wallace & Gromit: The Wrong Trousers (1993),Animation|Children|Comedy|Crime
+17497,5,Jev,3,5445,4.0,Minority Report (2002),Action|Crime|Mystery|Sci-Fi|Thriller
+17497,5,Jev,4,5349,2.5,Spider-Man (2002),Action|Adventure|Sci-Fi|Thriller
+17497,5,Jev,5,3418,3.5,Thelma & Louise (1991),Action|Adventure|Comedy|Crime|Drama|Romance
+43129,5,Jev,1,1225,2.0,Amadeus (1984),Drama
+43129,5,Jev,2,1208,1.0,Apocalypse Now (1979),Action|Drama|War
+43129,5,Jev,3,1917,3.0,Armageddon (1998),Action|Romance|Sci-Fi|Thriller
+43129,5,Jev,4,350,4.0,"Client, The (1994)",Drama|Mystery|Thriller
+43129,5,Jev,5,1101,3.0,Top Gun (1986),Action|Romance
+2715,5,CF,1,1230,3.5,Annie Hall (1977),Comedy|Romance
+2715,5,CF,2,2174,1.0,Beetlejuice (1988),Comedy|Fantasy
+2715,5,CF,3,1219,5.0,Psycho (1960),Horror|Thriller
+2715,5,CF,4,1258,4.5,"Shining, The (1980)",Horror|Thriller
+2715,5,CF,5,3793,1.5,X-Men (2000),Action|Adventure|Sci-Fi
+30359,5,CF,1,1917,1.0,Armageddon (1998),Action|Romance|Sci-Fi|Thriller
+30359,5,CF,2,708,3.0,"Truth About Cats & Dogs, The (1996)",Comedy|Romance
+30359,5,CF,3,2797,3.0,Big (1988),Comedy|Drama|Fantasy|Romance
+30359,5,CF,4,1407,1.5,Scream (1996),Comedy|Horror|Thriller
+30359,5,CF,5,1653,1.5,Gattaca (1997),Drama|Sci-Fi|Thriller

@@ -125,8 +125,13 @@ def validate_entry(entry, case, model_id):
 
 class RankingCache:
 
-    def __init__(self, path):
+    def __init__(self, path, *, read_only=False):
         path = Path(path)
+        if read_only:
+            self.connection = sqlite3.connect(
+                path.resolve().as_uri() + "?mode=ro", uri=True, timeout=30,
+            )
+            return
         path.parent.mkdir(parents=True, exist_ok=True)
 
         self.connection = sqlite3.connect(

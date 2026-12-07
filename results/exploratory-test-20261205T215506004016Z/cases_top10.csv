@@ -1,0 +1,81 @@
+user_id,history_size,winner,movie_id,title,genres,actual_rating,relevant,model,rank
+42368,5,Jev,1265,Groundhog Day (1993),Comedy|Fantasy|Romance,5.0,True,Jev,1
+42368,5,Jev,4361,Tootsie (1982),Comedy|Romance,3.0,False,Jev,2
+42368,5,Jev,11,"American President, The (1995)",Comedy|Drama|Romance,4.0,True,Jev,3
+42368,5,Jev,2245,Working Girl (1988),Comedy|Drama|Romance,3.0,False,Jev,4
+42368,5,Jev,2243,Broadcast News (1987),Comedy|Drama|Romance,5.0,True,Jev,5
+42368,5,Jev,367,"Mask, The (1994)",Action|Comedy|Crime|Fantasy,2.0,False,Jev,6
+42368,5,Jev,838,Emma (1996),Comedy|Drama|Romance,4.0,True,Jev,7
+42368,5,Jev,3263,White Men Can't Jump (1992),Comedy|Drama,3.0,False,Jev,8
+42368,5,Jev,1396,Sneakers (1992),Action|Crime|Drama|Sci-Fi,4.0,True,Jev,9
+42368,5,Jev,1215,Army of Darkness (1993),Action|Adventure|Comedy|Fantasy|Horror,5.0,True,Jev,10
+42368,5,Jev,838,Emma (1996),Comedy|Drama|Romance,4.0,True,CF,1
+42368,5,Jev,4349,Catch-22 (1970),Comedy|War,4.0,True,CF,2
+42368,5,Jev,3994,Unbreakable (2000),Drama|Sci-Fi|Thriller,3.0,False,CF,3
+42368,5,Jev,2243,Broadcast News (1987),Comedy|Drama|Romance,5.0,True,CF,4
+42368,5,Jev,4361,Tootsie (1982),Comedy|Romance,3.0,False,CF,5
+42368,5,Jev,1078,Bananas (1971),Comedy|War,3.0,False,CF,6
+42368,5,Jev,1265,Groundhog Day (1993),Comedy|Fantasy|Romance,5.0,True,CF,7
+42368,5,Jev,2000,Lethal Weapon (1987),Action|Comedy|Crime|Drama,3.0,False,CF,8
+42368,5,Jev,81,Things to Do in Denver When You're Dead (1995),Crime|Drama|Romance,3.0,False,CF,9
+42368,5,Jev,4102,Eddie Murphy Raw (1987),Comedy,3.0,False,CF,10
+52010,5,Jev,1196,Star Wars: Episode V - The Empire Strikes Back (1980),Action|Adventure|Sci-Fi,4.5,True,Jev,1
+52010,5,Jev,260,Star Wars: Episode IV - A New Hope (a.k.a. Star Wars) (1977),Action|Adventure|Sci-Fi,4.0,True,Jev,2
+52010,5,Jev,5418,"Bourne Identity, The (2002)",Action|Thriller,4.0,True,Jev,3
+52010,5,Jev,2989,For Your Eyes Only (1981),Action|Adventure|Thriller,3.0,False,Jev,4
+52010,5,Jev,4901,Spy Game (2001),Action|Crime|Drama|Thriller,5.0,True,Jev,5
+52010,5,Jev,457,"Fugitive, The (1993)",Thriller,3.0,False,Jev,6
+52010,5,Jev,1396,Sneakers (1992),Action|Crime|Drama|Sci-Fi,4.0,True,Jev,7
+52010,5,Jev,316,Stargate (1994),Action|Adventure|Sci-Fi,3.0,False,Jev,8
+52010,5,Jev,736,Twister (1996),Action|Adventure|Romance|Thriller,2.5,False,Jev,9
+52010,5,Jev,32,12 Monkeys (Twelve Monkeys) (1995),Sci-Fi|Thriller,4.5,True,Jev,10
+52010,5,Jev,260,Star Wars: Episode IV - A New Hope (a.k.a. Star Wars) (1977),Action|Adventure|Sci-Fi,4.0,True,CF,1
+52010,5,Jev,1196,Star Wars: Episode V - The Empire Strikes Back (1980),Action|Adventure|Sci-Fi,4.5,True,CF,2
+52010,5,Jev,1204,Lawrence of Arabia (1962),Adventure|Drama|War,3.0,False,CF,3
+52010,5,Jev,8961,"Incredibles, The (2004)",Action|Adventure|Animation|Children|Comedy,4.5,True,CF,4
+52010,5,Jev,593,"Silence of the Lambs, The (1991)",Crime|Horror|Thriller,4.0,True,CF,5
+52010,5,Jev,1089,Reservoir Dogs (1992),Crime|Drama|Thriller,2.5,False,CF,6
+52010,5,Jev,457,"Fugitive, The (1993)",Thriller,3.0,False,CF,7
+52010,5,Jev,497,Much Ado About Nothing (1993),Comedy|Romance,3.5,False,CF,8
+52010,5,Jev,4886,"Monsters, Inc. (2001)",Animation|Children|Comedy|Fantasy,3.0,False,CF,9
+52010,5,Jev,26865,Fist of Legend (Jing wu ying xiong) (1994),Action|Drama,4.0,True,CF,10
+17045,5,CF,377,Speed (1994),Action|Romance|Thriller,4.0,True,Jev,1
+17045,5,CF,16,Casino (1995),Crime|Drama,3.0,False,Jev,2
+17045,5,CF,300,Quiz Show (1994),Drama,4.0,True,Jev,3
+17045,5,CF,555,True Romance (1993),Action|Crime|Romance,3.0,False,Jev,4
+17045,5,CF,32,12 Monkeys (Twelve Monkeys) (1995),Sci-Fi|Thriller,4.0,True,Jev,5
+17045,5,CF,587,Ghost (1990),Comedy|Drama|Fantasy|Romance|Thriller,3.0,False,Jev,6
+17045,5,CF,552,"Three Musketeers, The (1993)",Action|Adventure|Comedy,3.0,False,Jev,7
+17045,5,CF,533,"Shadow, The (1994)",Action|Adventure|Fantasy|Mystery,3.0,False,Jev,8
+17045,5,CF,412,"Age of Innocence, The (1993)",Drama,4.0,True,Jev,9
+17045,5,CF,442,Demolition Man (1993),Action|Adventure|Sci-Fi,3.0,False,Jev,10
+17045,5,CF,17,Sense and Sensibility (1995),Comedy|Drama|Romance,5.0,True,CF,1
+17045,5,CF,314,"Secret of Roan Inish, The (1994)",Children|Drama|Fantasy|Mystery,4.0,True,CF,2
+17045,5,CF,16,Casino (1995),Crime|Drama,3.0,False,CF,3
+17045,5,CF,373,Red Rock West (1992),Thriller,3.0,False,CF,4
+17045,5,CF,921,My Favorite Year (1982),Comedy,4.0,True,CF,5
+17045,5,CF,32,12 Monkeys (Twelve Monkeys) (1995),Sci-Fi|Thriller,4.0,True,CF,6
+17045,5,CF,555,True Romance (1993),Action|Crime|Romance,3.0,False,CF,7
+17045,5,CF,11,"American President, The (1995)",Comedy|Drama|Romance,3.0,False,CF,8
+17045,5,CF,300,Quiz Show (1994),Drama,4.0,True,CF,9
+17045,5,CF,412,"Age of Innocence, The (1993)",Drama,4.0,True,CF,10
+70888,5,CF,1197,"Princess Bride, The (1987)",Action|Adventure|Comedy|Fantasy|Romance,3.0,False,Jev,1
+70888,5,CF,1270,Back to the Future (1985),Adventure|Comedy|Sci-Fi,4.0,True,Jev,2
+70888,5,CF,1210,Star Wars: Episode VI - Return of the Jedi (1983),Action|Adventure|Sci-Fi,5.0,True,Jev,3
+70888,5,CF,1220,"Blues Brothers, The (1980)",Action|Adventure|Comedy|Musical,5.0,True,Jev,4
+70888,5,CF,552,"Three Musketeers, The (1993)",Action|Adventure|Comedy,4.0,True,Jev,5
+70888,5,CF,586,Home Alone (1990),Children|Comedy,2.0,False,Jev,6
+70888,5,CF,370,Naked Gun 33 1/3: The Final Insult (1994),Action|Comedy,3.0,False,Jev,7
+70888,5,CF,21,Get Shorty (1995),Action|Comedy|Drama,3.0,False,Jev,8
+70888,5,CF,1278,Young Frankenstein (1974),Action|Comedy|Horror,3.0,False,Jev,9
+70888,5,CF,1297,Real Genius (1985),Comedy,3.0,False,Jev,10
+70888,5,CF,1197,"Princess Bride, The (1987)",Action|Adventure|Comedy|Fantasy|Romance,3.0,False,CF,1
+70888,5,CF,1210,Star Wars: Episode VI - Return of the Jedi (1983),Action|Adventure|Sci-Fi,5.0,True,CF,2
+70888,5,CF,1259,Stand by Me (1986),Adventure|Comedy|Drama,3.0,False,CF,3
+70888,5,CF,441,Dazed and Confused (1993),Comedy,4.0,True,CF,4
+70888,5,CF,1270,Back to the Future (1985),Adventure|Comedy|Sci-Fi,4.0,True,CF,5
+70888,5,CF,1220,"Blues Brothers, The (1980)",Action|Adventure|Comedy|Musical,5.0,True,CF,6
+70888,5,CF,1394,Raising Arizona (1987),Comedy,4.0,True,CF,7
+70888,5,CF,21,Get Shorty (1995),Action|Comedy|Drama,3.0,False,CF,8
+70888,5,CF,449,Fear of a Black Hat (1994),Comedy,4.0,True,CF,9
+70888,5,CF,69,Friday (1995),Comedy,4.0,True,CF,10

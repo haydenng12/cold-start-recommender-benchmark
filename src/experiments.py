@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
-from src.ranking_cache import RankingCache, fingerprint
+from src.ranking_cache import RankingCache, fingerprint, validate_entry
+from src.experiment_report import write_research_outputs
+from src.experiment_replay import replay_fingerprints, saved_entries, verify_saved_results
 import argparse
 import hashlib
 import json
@@ -83,6 +85,11 @@ def select_cases(config, phase):
 
     elif phase == "validation":
         n_users = config["validation_users"]
+        history_sizes = config["history_sizes"]
+
+    elif phase == "test":
+        split = "test"
+        n_users = config["test_users"]
         history_sizes = config["history_sizes"]
 
     else:
@@ -405,7 +412,9 @@ def evaluate(rankings, timings, labels, k):
 # Main experiment
 # --------------------------------------------------
 
-def run_experiment(phase, models):
+def run_experiment(phase, models, *, cache_only=False, replay_from=None,
+                   allow_api=False, use_saved_on_miss=False):
+    cache_only = cache_only or replay_from is not None
     config = load_config()
 
     split, user_ids, history_sizes, cases = select_cases(
@@ -417,8 +426,6 @@ def run_experiment(phase, models):
     )
 
     run_dir = RESULTS / f"{phase}-{timestamp}"
-    run_dir.mkdir(parents=True, exist_ok=False)
-
     manifest = build_manifest(
         config, phase, split, user_ids, history_sizes, models
     )
@@ -431,6 +438,12 @@ def run_experiment(phase, models):
             "model_sha256": sha256_file(model_path),
         }
 
+    fingerprints = model_fingerprints(manifest)
+    if replay_from is not None:
+        fingerprints = replay_fingerprints(replay_from, manifest)
+        manifest["replay_from"] = str(replay_from.resolve())
+    manifest["cache_only"] = cache_only
+    run_dir.mkdir(parents=True, exist_ok=False)
     manifest["status"] = "running"
     write_json(run_dir / "run_manifest.json", manifest)
 
@@ -441,52 +454,50 @@ def run_experiment(phase, models):
     print(f"Models: {models}")
     print(f"Output: {run_dir}")
 
-    movies = load_movies(PROCESSED)
-    train = load_train_ratings(PROCESSED)
-
-    popularity = PopularityRanker().fit(train)
-    training_catalog = set(train["movie_id"].unique())
-    del train
-
-    rankers = {
-        "random": RandomRanker(seed=config["seed"]),
-        "popularity": popularity,
-    }
-
-    if "cf" in models:
-        rankers["cf"] = load_cf_model(config)
-
-        if set(rankers["cf"].movie_factors) != training_catalog:
-            raise ValueError("CF training catalog mismatch.")
-
     rankings = []
     timings = []
     attempts = []
     jev = None
-    cache = RankingCache(CACHE_PATH)
-    fingerprints = model_fingerprints(manifest)
+    cache = None
 
     cache_hits = 0
     cache_misses = 0
     new_attempts = []
+    artifact_hits = {}
+    artifacts = None
+
+    def init_jev(popularity):
+        if not allow_api:
+            raise ValueError("Jev cache miss. Use --replay-from for a saved run or --allow-api for live requests.")
+        settings = config["llm"]
+        return JevRanker(
+            movies=load_movies(PROCESSED),
+            popularity_ranker=popularity,
+            model=settings["model_id"],
+            timeout=settings["timeout_seconds"],
+            max_attempts=settings["max_attempts"],
+            api_key=(
+                os.getenv("TYPESAFE_API_KEY")
+                or getpass("TypeSafe API key: ")
+            ),
+        )
 
     try:
-        if "llm" in models:
-            settings = config["llm"]
-
-            jev = JevRanker(
-                movies=movies,
-                popularity_ranker=popularity,
-                model=settings["model_id"],
-                timeout=settings["timeout_seconds"],
-                max_attempts=settings["max_attempts"],
-                api_key=(
-                    os.getenv("TYPESAFE_API_KEY")
-                    or getpass("TypeSafe API key: ")
-                ),
-            )
-
-            rankers["llm"] = jev
+        cache = RankingCache(CACHE_PATH, read_only=cache_only)
+        rankers = {}
+        if not cache_only:
+            train = load_train_ratings(PROCESSED)
+            popularity = PopularityRanker().fit(train)
+            training_catalog = set(train["movie_id"].unique())
+            del train
+            rankers = {
+                "random": RandomRanker(seed=config["seed"]),
+                "popularity": popularity,
+            }
+            if "cf" in models:
+                rankers["cf"] = load_cf_model(config)
+                if set(rankers["cf"].movie_factors) != training_catalog:
+                    raise ValueError("CF training catalog mismatch.")
 
         with tqdm(
             total=len(cases) * len(models),
@@ -504,7 +515,20 @@ def run_experiment(phase, models):
                     if cached is not None:
                         ranking, timing, logs = cached
                         cache_hits += 1
+                    elif use_saved_on_miss:
+                        if artifacts is None:
+                            artifacts = saved_entries(replay_from)
+                        key = (case.split, case.user_id, model_id, case.history_size)
+                        ranking, timing, logs = validate_entry(artifacts[key], case, model_id)
+                        artifact_hits[model_id] = artifact_hits.get(model_id, 0) + 1
+                        cache_misses += 1
                     else:
+                        if cache_only:
+                            raise ValueError(f"Cache miss for {model_id}, {case.split} user "
+                                             f"{case.user_id}, history {case.history_size}.")
+                        if model_id == "llm" and jev is None:
+                            jev = init_jev(popularity)
+                            rankers["llm"] = jev
                         ranking, timing, logs = execute_ranker(
                             rankers[model_id],
                             case,
@@ -552,6 +576,11 @@ def run_experiment(phase, models):
             metrics.to_dict("records"), cases, models
         )
 
+        if replay_from is not None:
+            manifest["replay_verification"] = verify_saved_results(
+                replay_from, rankings, attempts, metrics,
+            )
+
         write_run_artifacts(run_dir, metrics, rankings)
 
         write_jsonl(
@@ -582,6 +611,7 @@ def run_experiment(phase, models):
             "hits": cache_hits,
             "misses": cache_misses,
             "model_fingerprints": fingerprints,
+            "saved_artifact_rows_by_model": artifact_hits,
             "new_api_attempts": len(new_attempts),
             "new_known_api_cost_usd": sum(
                 a["cost_usd"]
@@ -589,6 +619,8 @@ def run_experiment(phase, models):
                 if a.get("cost_usd") is not None
             ),
         }
+        if phase in {"validation", "test"}:
+            write_research_outputs(run_dir, metrics, attempts, config)
         manifest["status"] = "complete"
 
         write_json(run_dir / "run_manifest.json", manifest)
@@ -616,6 +648,8 @@ def run_experiment(phase, models):
 
         print(f"\nCache hits: {cache_hits}")
         print(f"Cache misses: {cache_misses}")
+        if artifact_hits:
+            print(f"Saved artifact rows used: {artifact_hits}")
         print(f"New API attempts: {len(new_attempts)}")
         print(
             f"New known API cost: "
@@ -646,7 +680,8 @@ def run_experiment(phase, models):
         raise
 
     finally:
-        cache.close()
+        if cache is not None:
+            cache.close()
         
         if jev is not None:
             jev.close()
@@ -657,7 +692,7 @@ def main():
 
     parser.add_argument(
         "--phase",
-        choices=["smoke", "pilot", "validation"],
+        choices=["smoke", "pilot", "validation", "test"],
         required=True,
     )
 
@@ -668,12 +703,22 @@ def main():
         default=list(SUPPORTED_MODELS),
     )
 
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--cache-only", action="store_true", help="Require current cache keys; never call the API.")
+    mode.add_argument("--replay-from", type=Path, help="Replay a completed run directory using its saved cache keys.")
+    mode.add_argument("--allow-api", action="store_true", help="Permit live Jev requests on cache misses.")
+    parser.add_argument("--use-saved-on-miss", action="store_true",
+                        help="With --replay-from, use saved run artifacts for missing cache entries.")
     args = parser.parse_args()
+    if args.use_saved_on_miss and args.replay_from is None:
+        parser.error("--use-saved-on-miss requires --replay-from.")
 
     if len(args.models) != len(set(args.models)):
         parser.error("Duplicate model IDs.")
 
-    run_experiment(args.phase, args.models)
+    run_experiment(args.phase, args.models, cache_only=args.cache_only,
+                   replay_from=args.replay_from, allow_api=args.allow_api,
+                   use_saved_on_miss=args.use_saved_on_miss)
 
 
 if __name__ == "__main__":

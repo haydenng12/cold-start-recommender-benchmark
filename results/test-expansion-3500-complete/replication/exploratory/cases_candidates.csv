@@ -1,0 +1,121 @@
+user_id,history_size,winner,movie_id,title,genres,actual_rating,relevant,candidate_order
+17497,5,Jev,344,Ace Ventura: Pet Detective (1994),Comedy,2.5,False,1
+17497,5,Jev,342,Muriel's Wedding (1994),Comedy,5.0,True,2
+17497,5,Jev,592,Batman (1989),Action|Crime|Sci-Fi|Thriller,3.0,False,3
+17497,5,Jev,597,Pretty Woman (1990),Comedy|Romance,3.0,False,4
+17497,5,Jev,6539,Pirates of the Caribbean: The Curse of the Black Pearl (2003),Action|Adventure|Comedy|Fantasy,3.5,False,5
+17497,5,Jev,25923,Great Expectations (1946),Drama,4.0,True,6
+17497,5,Jev,3,Grumpier Old Men (1995),Comedy|Romance,3.0,False,7
+17497,5,Jev,2997,Being John Malkovich (1999),Comedy|Drama|Fantasy,3.0,False,8
+17497,5,Jev,2657,"Rocky Horror Picture Show, The (1975)",Comedy|Horror|Musical|Sci-Fi,3.0,False,9
+17497,5,Jev,7147,Big Fish (2003),Drama|Fantasy|Romance,4.0,True,10
+17497,5,Jev,1961,Rain Man (1988),Drama,4.5,True,11
+17497,5,Jev,1125,"Return of the Pink Panther, The (1975)",Comedy|Crime,4.0,True,12
+17497,5,Jev,1580,Men in Black (1997),Action|Comedy|Sci-Fi,3.5,False,13
+17497,5,Jev,8630,Such a Long Journey (1998),Drama|War,4.0,True,14
+17497,5,Jev,38038,Wallace & Gromit: The Curse of the Were-Rabbit (2005),Adventure|Animation|Children|Comedy,3.5,False,15
+17497,5,Jev,587,Ghost (1990),Comedy|Drama|Fantasy|Romance|Thriller,3.0,False,16
+17497,5,Jev,46723,Babel (2006),Drama|Thriller,4.5,True,17
+17497,5,Jev,6156,Shanghai Knights (2003),Action|Adventure|Comedy,5.0,True,18
+17497,5,Jev,150,Apollo 13 (1995),Adventure|Drama,3.5,False,19
+17497,5,Jev,7323,"Good bye, Lenin! (2003)",Comedy|Drama,4.0,True,20
+17497,5,Jev,1884,Fear and Loathing in Las Vegas (1998),Adventure|Comedy|Crime|Drama|Fantasy,2.5,False,21
+17497,5,Jev,7620,Monster in a Box (1992),Comedy|Drama,3.5,False,22
+17497,5,Jev,2502,Office Space (1999),Comedy|Crime,3.5,False,23
+17497,5,Jev,7367,"Ladykillers, The (2004)",Comedy|Crime,5.0,True,24
+17497,5,Jev,33880,Me and You and Everyone We Know (2005),Comedy|Drama,3.0,False,25
+17497,5,Jev,6365,"Matrix Reloaded, The (2003)",Action|Sci-Fi|Thriller,3.0,False,26
+17497,5,Jev,2716,Ghostbusters (a.k.a. Ghost Busters) (1984),Action|Comedy|Fantasy|Sci-Fi,3.5,False,27
+17497,5,Jev,110,Braveheart (1995),Action|Drama|War,3.0,False,28
+17497,5,Jev,46850,Wordplay (2006),Documentary,3.0,False,29
+17497,5,Jev,46578,Little Miss Sunshine (2006),Comedy|Drama,3.0,False,30
+43129,5,Jev,253,Interview with the Vampire: The Vampire Chronicles (1994),Drama|Horror,4.0,True,1
+43129,5,Jev,1097,E.T. the Extra-Terrestrial (1982),Children|Drama|Sci-Fi,4.0,True,2
+43129,5,Jev,2571,"Matrix, The (1999)",Action|Sci-Fi|Thriller,2.0,False,3
+43129,5,Jev,30749,Hotel Rwanda (2004),Drama|War,4.5,True,4
+43129,5,Jev,6881,Pieces of April (2003),Comedy|Drama,4.5,True,5
+43129,5,Jev,62,Mr. Holland's Opus (1995),Drama,1.5,False,6
+43129,5,Jev,377,Speed (1994),Action|Romance|Thriller,3.5,False,7
+43129,5,Jev,608,Fargo (1996),Comedy|Crime|Drama|Thriller,3.5,False,8
+43129,5,Jev,344,Ace Ventura: Pet Detective (1994),Comedy,2.5,False,9
+43129,5,Jev,1219,Psycho (1960),Horror|Thriller,3.5,False,10
+43129,5,Jev,1200,Aliens (1986),Action|Horror|Sci-Fi|Thriller,4.0,True,11
+43129,5,Jev,153,Batman Forever (1995),Action|Adventure|Comedy|Crime,2.5,False,12
+43129,5,Jev,597,Pretty Woman (1990),Comedy|Romance,3.0,False,13
+43129,5,Jev,480,Jurassic Park (1993),Action|Adventure|Sci-Fi|Thriller,3.5,False,14
+43129,5,Jev,4226,Memento (2000),Crime|Drama|Mystery|Thriller,4.5,True,15
+43129,5,Jev,5617,Secretary (2002),Comedy|Drama|Romance,3.5,False,16
+43129,5,Jev,34,Babe (1995),Children|Comedy|Drama|Fantasy,2.0,False,17
+43129,5,Jev,1682,"Truman Show, The (1998)",Drama|Fantasy,4.0,True,18
+43129,5,Jev,527,Schindler's List (1993),Drama|War,4.0,True,19
+43129,5,Jev,2762,"Sixth Sense, The (1999)",Drama|Mystery|Thriller,4.5,True,20
+43129,5,Jev,6909,"Eye, The (Jian gui) (2002)",Thriller,3.0,False,21
+43129,5,Jev,1210,Star Wars: Episode VI - Return of the Jedi (1983),Action|Adventure|Sci-Fi,0.5,False,22
+43129,5,Jev,1580,Men in Black (1997),Action|Comedy|Sci-Fi,3.0,False,23
+43129,5,Jev,1258,"Shining, The (1980)",Horror|Thriller,4.0,True,24
+43129,5,Jev,1721,Titanic (1997),Drama|Romance,1.0,False,25
+43129,5,Jev,509,"Piano, The (1993)",Drama|Romance,3.5,False,26
+43129,5,Jev,32,12 Monkeys (Twelve Monkeys) (1995),Sci-Fi|Thriller,3.0,False,27
+43129,5,Jev,3793,X-Men (2000),Action|Adventure|Sci-Fi,3.0,False,28
+43129,5,Jev,1246,Dead Poets Society (1989),Drama,3.5,False,29
+43129,5,Jev,4014,Chocolat (2000),Comedy|Romance,3.0,False,30
+2715,5,CF,2117,1984 (a.k.a. Nineteen Eighty-Four) (1984),Drama|Sci-Fi,4.0,True,1
+2715,5,CF,7340,Just One of the Guys (1985),Comedy,3.0,False,2
+2715,5,CF,6218,Bend It Like Beckham (2002),Adventure|Comedy|Drama|Romance,3.0,False,3
+2715,5,CF,5418,"Bourne Identity, The (2002)",Action|Thriller,3.0,False,4
+2715,5,CF,778,Trainspotting (1996),Comedy|Crime|Drama,2.0,False,5
+2715,5,CF,587,Ghost (1990),Comedy|Drama|Fantasy|Romance|Thriller,3.5,False,6
+2715,5,CF,1269,Arsenic and Old Lace (1944),Comedy|Mystery|Thriller,4.0,True,7
+2715,5,CF,372,Reality Bites (1994),Comedy|Drama|Romance,3.0,False,8
+2715,5,CF,7090,Hero (Ying xiong) (2002),Action|Adventure|Drama,4.5,True,9
+2715,5,CF,5308,Three Men and a Baby (1987),Comedy,3.0,False,10
+2715,5,CF,3996,"Crouching Tiger, Hidden Dragon (Wu hu zang long) (2000)",Action|Adventure|Drama|Fantasy,5.0,True,11
+2715,5,CF,4571,Bill & Ted's Excellent Adventure (1989),Adventure|Comedy|Sci-Fi,2.5,False,12
+2715,5,CF,8981,Closer (2004),Drama|Romance,4.0,True,13
+2715,5,CF,6732,"Hello, Dolly! (1969)",Comedy|Musical|Romance,3.5,False,14
+2715,5,CF,410,Addams Family Values (1993),Comedy,3.5,False,15
+2715,5,CF,6365,"Matrix Reloaded, The (2003)",Action|Sci-Fi|Thriller,3.5,False,16
+2715,5,CF,1172,Cinema Paradiso (Nuovo cinema Paradiso) (1989),Comedy|Drama|Romance,4.5,True,17
+2715,5,CF,357,Four Weddings and a Funeral (1994),Comedy|Romance,3.5,False,18
+2715,5,CF,1079,"Fish Called Wanda, A (1988)",Comedy|Crime,3.5,False,19
+2715,5,CF,132,Jade (1995),Thriller,3.5,False,20
+2715,5,CF,461,Go Fish (1994),Drama|Romance,5.0,True,21
+2715,5,CF,2846,"Adventures of Milo and Otis, The (Koneko monogatari) (1986)",Adventure|Children|Comedy|Drama,3.5,False,22
+2715,5,CF,2987,Who Framed Roger Rabbit? (1988),Adventure|Animation|Children|Comedy|Crime|Fantasy|Mystery,1.0,False,23
+2715,5,CF,6754,Underworld (2003),Action|Fantasy|Horror,4.0,True,24
+2715,5,CF,1339,Dracula (Bram Stoker's Dracula) (1992),Fantasy|Horror|Romance|Thriller,4.0,True,25
+2715,5,CF,2115,Indiana Jones and the Temple of Doom (1984),Action|Adventure,2.0,False,26
+2715,5,CF,1265,Groundhog Day (1993),Comedy|Fantasy|Romance,2.5,False,27
+2715,5,CF,288,Natural Born Killers (1994),Action|Crime|Thriller,0.5,False,28
+2715,5,CF,6942,Love Actually (2003),Comedy|Drama|Romance,3.0,False,29
+2715,5,CF,7153,"Lord of the Rings: The Return of the King, The (2003)",Action|Adventure|Fantasy,4.5,True,30
+30359,5,CF,8961,"Incredibles, The (2004)",Action|Adventure|Animation|Children|Comedy,2.0,False,1
+30359,5,CF,6502,28 Days Later (2002),Horror|Sci-Fi,3.5,False,2
+30359,5,CF,2145,Pretty in Pink (1986),Comedy|Drama|Romance,3.0,False,3
+30359,5,CF,4890,Shallow Hal (2001),Comedy|Fantasy|Romance,2.0,False,4
+30359,5,CF,4993,"Lord of the Rings: The Fellowship of the Ring, The (2001)",Action|Adventure|Fantasy,4.0,True,5
+30359,5,CF,6016,City of God (Cidade de Deus) (2002),Action|Crime|Drama,4.5,True,6
+30359,5,CF,3039,Trading Places (1983),Comedy,4.0,True,7
+30359,5,CF,1923,There's Something About Mary (1998),Comedy|Romance,2.5,False,8
+30359,5,CF,7160,Monster (2003),Crime|Drama|Romance|Thriller,3.0,False,9
+30359,5,CF,2324,Life Is Beautiful (La Vita è bella) (1997),Comedy|Drama|Romance|War,4.0,True,10
+30359,5,CF,40629,Pride & Prejudice (2005),Drama|Romance,5.0,True,11
+30359,5,CF,2716,Ghostbusters (a.k.a. Ghost Busters) (1984),Action|Comedy|Fantasy|Sci-Fi,3.5,False,12
+30359,5,CF,593,"Silence of the Lambs, The (1991)",Crime|Horror|Thriller,3.5,False,13
+30359,5,CF,2580,Go (1999),Comedy|Crime,3.0,False,14
+30359,5,CF,837,Matilda (1996),Children|Comedy|Fantasy,1.5,False,15
+30359,5,CF,3967,Billy Elliot (2000),Drama,4.5,True,16
+30359,5,CF,2918,Ferris Bueller's Day Off (1986),Comedy,3.0,False,17
+30359,5,CF,5669,Bowling for Columbine (2002),Documentary,3.5,False,18
+30359,5,CF,2571,"Matrix, The (1999)",Action|Sci-Fi|Thriller,2.0,False,19
+30359,5,CF,2248,Say Anything... (1989),Comedy|Drama|Romance,4.0,True,20
+30359,5,CF,6539,Pirates of the Caribbean: The Curse of the Black Pearl (2003),Action|Adventure|Comedy|Fantasy,3.0,False,21
+30359,5,CF,5945,About Schmidt (2002),Comedy|Drama,3.5,False,22
+30359,5,CF,40815,Harry Potter and the Goblet of Fire (2005),Adventure|Fantasy|Thriller,4.0,True,23
+30359,5,CF,2355,"Bug's Life, A (1998)",Adventure|Animation|Children|Comedy,2.0,False,24
+30359,5,CF,39,Clueless (1995),Comedy|Romance,3.5,False,25
+30359,5,CF,2485,She's All That (1999),Comedy|Romance,2.0,False,26
+30359,5,CF,4718,American Pie 2 (2001),Comedy,2.0,False,27
+30359,5,CF,527,Schindler's List (1993),Drama|War,4.5,True,28
+30359,5,CF,1704,Good Will Hunting (1997),Drama|Romance,5.0,True,29
+30359,5,CF,34528,Junebug (2005),Comedy|Drama,2.5,False,30

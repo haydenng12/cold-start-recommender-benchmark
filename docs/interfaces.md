@@ -22,11 +22,11 @@ def recall_at_k(ranked_ids: list[int], relevant_ids: set[int], k: int = 10) -> f
 
 Pass a chronological list of `{"movie_id": int, "rating": float}` records plus candidate IDs in file order. The runner selects the cohort and history prefix. Initialize model artifacts separately and bind case context for adapters that need it. Preserve inputs. Return every candidate ID exactly once, best first.
 
-For Jev Score output, require one finite numeric score in [0, 9] for every candidate ID, excluding booleans, omissions, duplicates and unknown IDs. Convert scores to predicted MovieLens ratings using rating = 0.5 + 0.5 × score. Sort by descending predicted rating, then ascending movie ID. Validate that the resulting ranking is a complete permutation of the candidate IDs. Retry once with the same request and settings after invalid output, timeout or retryable provider error. If both attempts fail, score standalone LLM using popularity and hybrid using CF. Set valid_response=false and record the fallback. A valid retry sets it to true. Halt on permanent provider errors, invalid inputs, invalid non-LLM outputs or invalid fallback rankings.
+For Jev Score output, require one finite numeric score in [0, 9] for every candidate ID, excluding booleans, omissions, duplicates and unknown IDs. Convert scores to predicted MovieLens ratings using rating = 0.5 + 0.5 × score. Sort by descending predicted rating, then ascending movie ID. Validate that the resulting ranking is a complete permutation of the candidate IDs. Retry once with the same request and settings after invalid output, timeout or retryable provider error. If both attempts fail, score standalone LLM using popularity. Set valid_response=false and record the fallback. A valid retry sets it to true. Halt on permanent provider errors, invalid inputs, invalid non-LLM outputs or invalid fallback rankings.
 
 ## Run artifacts
 
-Write to `results/<run_id>/`. The common result key is `split,user_id,model,history_size`. Model IDs are `popularity`, `cf`, `llm`, `hybrid`, `random`, and `embeddings`.
+Write to `results/<run_id>/`. The common result key is `split,user_id,model,history_size`. Model IDs are `random`, `popularity`, `cf`, `llm`.
 
 - `metrics.csv` adds `ndcg_at_10,recall_at_10,inference_time_seconds,valid_response`. Write lowercase booleans and use the configured cutoff in metric column names.
 - `rankings.jsonl` adds `ranked_ids`, boolean `valid_response`, and `fallback_source` (null, `"popularity"`, or `"cf"`).
