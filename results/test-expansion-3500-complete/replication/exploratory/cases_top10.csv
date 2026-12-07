@@ -1,0 +1,81 @@
+user_id,history_size,winner,movie_id,title,genres,actual_rating,relevant,model,rank
+17497,5,Jev,38038,Wallace & Gromit: The Curse of the Were-Rabbit (2005),Adventure|Animation|Children|Comedy,3.5,False,Jev,1
+17497,5,Jev,2997,Being John Malkovich (1999),Comedy|Drama|Fantasy,3.0,False,Jev,2
+17497,5,Jev,2716,Ghostbusters (a.k.a. Ghost Busters) (1984),Action|Comedy|Fantasy|Sci-Fi,3.5,False,Jev,3
+17497,5,Jev,7147,Big Fish (2003),Drama|Fantasy|Romance,4.0,True,Jev,4
+17497,5,Jev,7367,"Ladykillers, The (2004)",Comedy|Crime,5.0,True,Jev,5
+17497,5,Jev,7323,"Good bye, Lenin! (2003)",Comedy|Drama,4.0,True,Jev,6
+17497,5,Jev,46578,Little Miss Sunshine (2006),Comedy|Drama,3.0,False,Jev,7
+17497,5,Jev,587,Ghost (1990),Comedy|Drama|Fantasy|Romance|Thriller,3.0,False,Jev,8
+17497,5,Jev,342,Muriel's Wedding (1994),Comedy,5.0,True,Jev,9
+17497,5,Jev,2502,Office Space (1999),Comedy|Crime,3.5,False,Jev,10
+17497,5,Jev,46578,Little Miss Sunshine (2006),Comedy|Drama,3.0,False,CF,1
+17497,5,Jev,2997,Being John Malkovich (1999),Comedy|Drama|Fantasy,3.0,False,CF,2
+17497,5,Jev,38038,Wallace & Gromit: The Curse of the Were-Rabbit (2005),Adventure|Animation|Children|Comedy,3.5,False,CF,3
+17497,5,Jev,7323,"Good bye, Lenin! (2003)",Comedy|Drama,4.0,True,CF,4
+17497,5,Jev,33880,Me and You and Everyone We Know (2005),Comedy|Drama,3.0,False,CF,5
+17497,5,Jev,46850,Wordplay (2006),Documentary,3.0,False,CF,6
+17497,5,Jev,25923,Great Expectations (1946),Drama,4.0,True,CF,7
+17497,5,Jev,7620,Monster in a Box (1992),Comedy|Drama,3.5,False,CF,8
+17497,5,Jev,2657,"Rocky Horror Picture Show, The (1975)",Comedy|Horror|Musical|Sci-Fi,3.0,False,CF,9
+17497,5,Jev,1961,Rain Man (1988),Drama,4.5,True,CF,10
+43129,5,Jev,4226,Memento (2000),Crime|Drama|Mystery|Thriller,4.5,True,Jev,1
+43129,5,Jev,2762,"Sixth Sense, The (1999)",Drama|Mystery|Thriller,4.5,True,Jev,2
+43129,5,Jev,608,Fargo (1996),Comedy|Crime|Drama|Thriller,3.5,False,Jev,3
+43129,5,Jev,62,Mr. Holland's Opus (1995),Drama,1.5,False,Jev,4
+43129,5,Jev,1246,Dead Poets Society (1989),Drama,3.5,False,Jev,5
+43129,5,Jev,480,Jurassic Park (1993),Action|Adventure|Sci-Fi|Thriller,3.5,False,Jev,6
+43129,5,Jev,527,Schindler's List (1993),Drama|War,4.0,True,Jev,7
+43129,5,Jev,509,"Piano, The (1993)",Drama|Romance,3.5,False,Jev,8
+43129,5,Jev,377,Speed (1994),Action|Romance|Thriller,3.5,False,Jev,9
+43129,5,Jev,1682,"Truman Show, The (1998)",Drama|Fantasy,4.0,True,Jev,10
+43129,5,Jev,2762,"Sixth Sense, The (1999)",Drama|Mystery|Thriller,4.5,True,CF,1
+43129,5,Jev,377,Speed (1994),Action|Romance|Thriller,3.5,False,CF,2
+43129,5,Jev,30749,Hotel Rwanda (2004),Drama|War,4.5,True,CF,3
+43129,5,Jev,62,Mr. Holland's Opus (1995),Drama,1.5,False,CF,4
+43129,5,Jev,2571,"Matrix, The (1999)",Action|Sci-Fi|Thriller,2.0,False,CF,5
+43129,5,Jev,597,Pretty Woman (1990),Comedy|Romance,3.0,False,CF,6
+43129,5,Jev,527,Schindler's List (1993),Drama|War,4.0,True,CF,7
+43129,5,Jev,1721,Titanic (1997),Drama|Romance,1.0,False,CF,8
+43129,5,Jev,3793,X-Men (2000),Action|Adventure|Sci-Fi,3.0,False,CF,9
+43129,5,Jev,1246,Dead Poets Society (1989),Drama,3.5,False,CF,10
+2715,5,CF,1269,Arsenic and Old Lace (1944),Comedy|Mystery|Thriller,4.0,True,Jev,1
+2715,5,CF,1339,Dracula (Bram Stoker's Dracula) (1992),Fantasy|Horror|Romance|Thriller,4.0,True,Jev,2
+2715,5,CF,1172,Cinema Paradiso (Nuovo cinema Paradiso) (1989),Comedy|Drama|Romance,4.5,True,Jev,3
+2715,5,CF,357,Four Weddings and a Funeral (1994),Comedy|Romance,3.5,False,Jev,4
+2715,5,CF,1079,"Fish Called Wanda, A (1988)",Comedy|Crime,3.5,False,Jev,5
+2715,5,CF,6942,Love Actually (2003),Comedy|Drama|Romance,3.0,False,Jev,6
+2715,5,CF,1265,Groundhog Day (1993),Comedy|Fantasy|Romance,2.5,False,Jev,7
+2715,5,CF,372,Reality Bites (1994),Comedy|Drama|Romance,3.0,False,Jev,8
+2715,5,CF,2846,"Adventures of Milo and Otis, The (Koneko monogatari) (1986)",Adventure|Children|Comedy|Drama,3.5,False,Jev,9
+2715,5,CF,6218,Bend It Like Beckham (2002),Adventure|Comedy|Drama|Romance,3.0,False,Jev,10
+2715,5,CF,1172,Cinema Paradiso (Nuovo cinema Paradiso) (1989),Comedy|Drama|Romance,4.5,True,CF,1
+2715,5,CF,8981,Closer (2004),Drama|Romance,4.0,True,CF,2
+2715,5,CF,2117,1984 (a.k.a. Nineteen Eighty-Four) (1984),Drama|Sci-Fi,4.0,True,CF,3
+2715,5,CF,778,Trainspotting (1996),Comedy|Crime|Drama,2.0,False,CF,4
+2715,5,CF,1269,Arsenic and Old Lace (1944),Comedy|Mystery|Thriller,4.0,True,CF,5
+2715,5,CF,5418,"Bourne Identity, The (2002)",Action|Thriller,3.0,False,CF,6
+2715,5,CF,7090,Hero (Ying xiong) (2002),Action|Adventure|Drama,4.5,True,CF,7
+2715,5,CF,132,Jade (1995),Thriller,3.5,False,CF,8
+2715,5,CF,2115,Indiana Jones and the Temple of Doom (1984),Action|Adventure,2.0,False,CF,9
+2715,5,CF,587,Ghost (1990),Comedy|Drama|Fantasy|Romance|Thriller,3.5,False,CF,10
+30359,5,CF,2324,Life Is Beautiful (La Vita è bella) (1997),Comedy|Drama|Romance|War,4.0,True,Jev,1
+30359,5,CF,2248,Say Anything... (1989),Comedy|Drama|Romance,4.0,True,Jev,2
+30359,5,CF,3039,Trading Places (1983),Comedy,4.0,True,Jev,3
+30359,5,CF,1923,There's Something About Mary (1998),Comedy|Romance,2.5,False,Jev,4
+30359,5,CF,2918,Ferris Bueller's Day Off (1986),Comedy,3.0,False,Jev,5
+30359,5,CF,2145,Pretty in Pink (1986),Comedy|Drama|Romance,3.0,False,Jev,6
+30359,5,CF,39,Clueless (1995),Comedy|Romance,3.5,False,Jev,7
+30359,5,CF,837,Matilda (1996),Children|Comedy|Fantasy,1.5,False,Jev,8
+30359,5,CF,1704,Good Will Hunting (1997),Drama|Romance,5.0,True,Jev,9
+30359,5,CF,2716,Ghostbusters (a.k.a. Ghost Busters) (1984),Action|Comedy|Fantasy|Sci-Fi,3.5,False,Jev,10
+30359,5,CF,2324,Life Is Beautiful (La Vita è bella) (1997),Comedy|Drama|Romance|War,4.0,True,CF,1
+30359,5,CF,527,Schindler's List (1993),Drama|War,4.5,True,CF,2
+30359,5,CF,6016,City of God (Cidade de Deus) (2002),Action|Crime|Drama,4.5,True,CF,3
+30359,5,CF,3967,Billy Elliot (2000),Drama,4.5,True,CF,4
+30359,5,CF,34528,Junebug (2005),Comedy|Drama,2.5,False,CF,5
+30359,5,CF,593,"Silence of the Lambs, The (1991)",Crime|Horror|Thriller,3.5,False,CF,6
+30359,5,CF,8961,"Incredibles, The (2004)",Action|Adventure|Animation|Children|Comedy,2.0,False,CF,7
+30359,5,CF,5669,Bowling for Columbine (2002),Documentary,3.5,False,CF,8
+30359,5,CF,40629,Pride & Prejudice (2005),Drama|Romance,5.0,True,CF,9
+30359,5,CF,2248,Say Anything... (1989),Comedy|Drama|Romance,4.0,True,CF,10

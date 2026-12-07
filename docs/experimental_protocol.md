@@ -1,6 +1,10 @@
 # Experimental protocol
 
-Compare popularity, collaborative filtering (CF), pretrained LLM ranking, and their CF–LLM hybrid on MovieLens 10M. Compare CF with LLM across history sizes, hybrid with each parent, and ranking latency and cost across methods. Random and semantic embeddings are optional. Use the [config](../configs/experiment.json) and [interfaces](interfaces.md).
+Compare collaborative filtering (CF) with Jev Score on MovieLens 10M, using random and popularity as baselines. Use the [config](../configs/experiment.json) and [interfaces](interfaces.md).
+
+- RQ1 asks how recommendation quality differs between CF and Jev across sparse histories.
+- RQ2 asks how much each model improves from 3 to 20 ratings and whether their improvements differ.
+- RQ3 asks what latency and API cost each approach incurs at inference.
 
 ## Data and cohorts
 
@@ -18,12 +22,30 @@ Hash-sort by the raw SHA-256 digest of UTF-8 text `seed|stage|part1|part2|...`, 
 - **Popularity.** Sort by descending count of training ratings ≥ 4, then ascending movie ID.
 - **CF.** Fit regularized rating matrix factorization on training data. For each held-out prefix, freeze the global mean μ, movie biases bᵢ and vectors qᵢ. Fit the user intercept a and vector p by ridge regression with rows [1, qᵢᵀ], targets rᵢ − μ − bᵢ, and penalty λ(a² + ‖p‖²). Skip history movies outside the training catalog. With no usable history, set a and p to zero. Rank by descending μ + bᵢ + a + qᵢᵀp, then ascending movie ID. Jess tunes training settings and starts with fold-in λ = 1.
 - **LLM.** Use Jev Score as a pretrained decision-oriented language model without fine-tuning. Include observed movie IDs, ratings, titles and genres in chronological order and candidate IDs, titles and genres in shared order. Request a predicted rating for each candidate using the ordered MovieLens rating rubric in a single batched API request. Validate that each candidate receives exactly one finite numeric score in [0, 9]. Convert raw scores to predicted ratings using rating = 0.5 + 0.5 × score. Rank by descending predicted rating, then ascending movie ID. Select Jev Score based on the comparative validation pilot against Choice and Noul.  See the [retry and fallback rules](interfaces.md).
-- **Hybrid.** Fuse cached rankings for the same case. For one-based rank r among n candidates, let s = (n − r)/(n − 1). Sort by descending (1 − w)s_CF + ws_LLM, then ascending movie ID. For the quarter-step grid, use the equivalent integer score (4 − 4w)(n − r_CF) + 4w(n − r_LLM). If the LLM falls back, use CF. Select the weight w with highest validation mean NDCG over users and history sizes. Break ties toward smaller w.
-- **Random.** If included, hash-sort candidates (`random_rank`, split, user ID, movie ID) and reuse the order across history sizes.
+- **Random.** Hash-sort candidates (`random_rank`, split, user ID, movie ID) and reuse the order across history sizes.
 
 ## Evaluation
 
 - Compute binary NDCG@10 and Recall@10 per user and average over the common cohort, including fallbacks. DCG sums 1/log₂(rank + 1) for relevant hits through rank 10. NDCG divides by ideal DCG. Recall divides hits by the number of relevant candidates. Both return zero for an empty relevant set.
-- For LLM versus CF and hybrid versus each parent, report per-history paired 95% percentile intervals. Sort users, bootstrap their paired differences with replacement (2,000 draws of cohort size, NumPy `Generator(PCG64(seed))` per comparison, linear quantiles). For pooled comparisons, average differences within user first.
-- Report cohort sizes and serial wall-clock latency (mean, median, p95), excluding training, initialization and scoring. Include retries and fallback work. Hybrid end-to-end time sums CF, LLM and fusion time. Report first-attempt failure and final fallback rates, plus tokens and costs where available.
-- Freeze cohort sizes, CF settings, LLM model/version, prompt, decoding, timeout and hybrid weight before test. Hayden selects the LLM from pilot results. The model ID and fusion weight remain unset until selection.
+- For Jev minus CF (RQ1), report per-history paired 95% percentile intervals. Sort users, bootstrap their paired differences with replacement (2,000 draws of cohort size, NumPy `Generator(PCG64(seed))` per comparison, linear quantiles). For pooled comparisons, average differences within user first. For RQ2, compute each user's (Jev at 20 − Jev at 3) − (CF at 20 − CF at 3), then bootstrap users with the same settings. Positive values favor greater improvement by Jev. Intervals are pointwise.
+- Report cohort sizes and serial wall-clock latency (mean, median, p95), excluding training, initialization and scoring. Include retries and fallback work. Report first-attempt failure and final fallback rates, plus tokens and costs where available.
+- Freeze cohort sizes, CF settings, LLM model/version, prompt, decoding, and timeout before test. The pilot selected Jev Score. Treat validation as development evidence and test as held-out evaluation.
+
+
+## Final Test Cohort Expansion
+
+The original test cohort of 500 users was expanded to 3,500
+eligible test users without changing model parameters, candidate
+construction, history sizes, or evaluation metrics.
+
+The original 500 users were preserved. The additional 3,000
+users were also evaluated separately as a replication cohort.
+
+The expansion was conducted after the original test evaluation.
+The frozen configuration retains the original cohort size of 500.
+The final experiment manifest records the expanded cohort membership.
+
+Post-hoc exploratory analyses include paired user-level outcomes,
+CF scoring-component ablations, and systematically selected
+qualitative cases. Confidence intervals are pointwise and
+unadjusted for multiple comparisons.

@@ -1,0 +1,23 @@
+{
+  "analysis": "post-hoc exploratory",
+  "source_run": "results\\test-expansion-3500-complete\\replication",
+  "full_cf_exact_rankings": 12000,
+  "verified_saved_metric_values": 48000,
+  "jev_fallback_cases_included": 0,
+  "tie_absolute_tolerance": 1e-12,
+  "pooled": "Average history-size results within user before classifying or bootstrapping.",
+  "bootstrap": {
+    "seed": 42,
+    "replicates": 2000,
+    "unit": "user",
+    "interval": "95% percentile, pointwise, unadjusted"
+  },
+  "cf_ablation": "Fit frozen; both full and dot-product use standard ridge fold-in. Bias-only uses learned movie bias. Equal scores sort by ascending movie ID.",
+  "case_selection": "At history 5, among valid Jev responses, split by sign of nonzero NDCG@10 difference (> absolute tolerance). Select two nearest each direction's median signed margin, breaking equal distances by user ID.",
+  "selected_users": [
+    17497,
+    43129,
+    2715,
+    30359
+  ]
+}

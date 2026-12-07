@@ -1,0 +1,21 @@
+user_id,history_size,winner,history_position,movie_id,rating,title,genres
+13041,5,Jev,1,1721,3.0,Titanic (1997),Drama|Romance
+13041,5,Jev,2,2840,3.0,Stigmata (1999),Drama|Thriller
+13041,5,Jev,3,4480,1.0,"Blob, The (1988)",Horror|Sci-Fi
+13041,5,Jev,4,288,2.0,Natural Born Killers (1994),Action|Crime|Thriller
+13041,5,Jev,5,499,2.0,Mr. Wonderful (1993),Comedy|Romance
+48595,5,Jev,1,2012,2.5,Back to the Future Part III (1990),Comedy|Sci-Fi|Western
+48595,5,Jev,2,2797,4.5,Big (1988),Comedy|Drama|Fantasy|Romance
+48595,5,Jev,3,420,3.0,Beverly Hills Cop III (1994),Action|Comedy|Crime|Thriller
+48595,5,Jev,4,5445,3.0,Minority Report (2002),Action|Crime|Mystery|Sci-Fi|Thriller
+48595,5,Jev,5,2640,4.0,Superman (1978),Action|Adventure|Sci-Fi
+13494,5,CF,1,480,5.0,Jurassic Park (1993),Action|Adventure|Sci-Fi|Thriller
+13494,5,CF,2,2161,3.0,"NeverEnding Story, The (1984)",Adventure|Children|Fantasy
+13494,5,CF,3,736,3.0,Twister (1996),Action|Adventure|Romance|Thriller
+13494,5,CF,4,1833,2.0,Mercury Rising (1998),Action|Drama|Thriller
+13494,5,CF,5,2023,4.0,"Godfather: Part III, The (1990)",Action|Crime|Drama
+37741,5,CF,1,1233,5.0,"Boat, The (Das Boot) (1981)",Action|Drama|War
+37741,5,CF,2,3175,4.0,Galaxy Quest (1999),Adventure|Comedy|Sci-Fi
+37741,5,CF,3,485,3.5,Last Action Hero (1993),Action|Adventure|Comedy|Fantasy
+37741,5,CF,4,342,3.0,Muriel's Wedding (1994),Comedy
+37741,5,CF,5,596,2.5,Pinocchio (1940),Animation|Children|Fantasy|Musical

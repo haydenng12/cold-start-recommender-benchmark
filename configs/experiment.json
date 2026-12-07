@@ -15,6 +15,7 @@
   "validation_users": 100,
   "test_users": 500,
   "cf": {
+    "model_path": "outputs/models/cf_32f_epochs25_seed42.joblib",
     "fold_in_l2": 1.0
   },
   "llm": {
@@ -23,11 +24,6 @@
     "method": "score",
     "timeout_seconds": 30,
     "max_attempts": 2
-  },
-  "hybrid": {
-    "method": "normalized_rank_fusion",
-    "llm_weight_grid": [0.0, 0.25, 0.5, 0.75, 1.0],
-    "llm_weight": null
   },
   "bootstrap": {
     "replicates": 2000,
